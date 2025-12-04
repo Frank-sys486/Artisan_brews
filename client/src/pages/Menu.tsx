@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useCart } from "@/lib/CartContext";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ShoppingBag, Coffee, ChevronLeft } from "lucide-react";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/menu/ProductCard";
@@ -49,11 +48,11 @@ export default function Menu() {
       <div className="sticky top-[60px] z-10 bg-background py-4 px-4 border-b border-border overflow-x-auto no-scrollbar">
         <Tabs defaultValue="all" onValueChange={setActiveTab} className="w-full">
           <TabsList className="bg-transparent h-auto p-0 gap-2">
-            {["all", "coffee", "pastry", "beans"].map((tab) => (
+            {["all", "coffee", "breakfast", "pastry", "beans"].map((tab) => (
               <TabsTrigger 
                 key={tab}
                 value={tab} 
-                className="rounded-full border border-input bg-background px-4 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary transition-colors capitalize"
+                className="rounded-full border border-input bg-background px-4 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary transition-colors capitalize whitespace-nowrap"
               >
                 {tab}
               </TabsTrigger>
@@ -64,7 +63,7 @@ export default function Menu() {
 
       {/* Product Grid */}
       <main className="container mx-auto px-4 py-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filteredProducts.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}
@@ -88,7 +87,7 @@ export default function Menu() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-lg">${(total * 1.08).toFixed(2)}</span>
+              <span className="font-bold text-lg">${total.toFixed(2)}</span>
               <ChevronLeft className="rotate-180" size={20} />
             </div>
           </div>

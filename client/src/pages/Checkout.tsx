@@ -53,14 +53,25 @@ export default function Checkout() {
             <h2 className="font-serif text-lg font-semibold mb-4">Order Summary</h2>
             <div className="space-y-4 bg-card p-4 rounded-xl border shadow-sm">
               {items.map((item) => (
-                <div key={item.id} className="flex justify-between items-center">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-muted w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">
+                <div key={item.cartId} className="flex justify-between items-start">
+                  <div className="flex gap-3">
+                    <div className="bg-muted w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
                       {item.quantity}x
                     </div>
-                    <span className="font-medium">{item.name}</span>
+                    <div>
+                      <span className="font-medium block">{item.name}</span>
+                      {/* Customization Summary */}
+                      <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-1">
+                        {item.selectedSize && <span>{item.selectedSize}</span>}
+                        {item.selectedTemperature && <span>• {item.selectedTemperature}</span>}
+                        {item.selectedMilk && item.selectedMilk !== 'whole' && <span>• {item.selectedMilk}</span>}
+                        {item.selectedSweetness && item.selectedSweetness !== '100%' && <span>• {item.selectedSweetness} sweet</span>}
+                      </div>
+                    </div>
                   </div>
-                  <span>${(item.price * item.quantity).toFixed(2)}</span>
+                  <span className="text-sm font-semibold">
+                    ${((item.price + (item.selectedSize === 'large' ? 0.75 : 0) + (item.selectedMilk === 'oat' || item.selectedMilk === 'almond' ? 0.50 : 0)) * item.quantity).toFixed(2)}
+                  </span>
                 </div>
               ))}
               <div className="border-t border-border my-2 pt-2 flex justify-between font-bold text-lg">

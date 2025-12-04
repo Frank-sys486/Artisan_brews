@@ -52,16 +52,26 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
             <ScrollArea className="h-full pr-4">
               <div className="space-y-6">
                 {items.map((item) => (
-                  <div key={item.id} className="flex gap-4">
+                  <div key={item.cartId} className="flex gap-4">
                     <div className="h-20 w-20 rounded-md overflow-hidden bg-muted flex-shrink-0">
                       <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                     </div>
                     <div className="flex-1">
                       <div className="flex justify-between mb-1">
                         <h4 className="font-medium">{item.name}</h4>
-                        <span className="font-bold">${(item.price * item.quantity).toFixed(2)}</span>
+                        <span className="font-bold">
+                          ${((item.price + (item.selectedSize === 'large' ? 0.75 : 0) + (item.selectedMilk === 'oat' || item.selectedMilk === 'almond' ? 0.50 : 0)) * item.quantity).toFixed(2)}
+                        </span>
                       </div>
-                      <p className="text-xs text-muted-foreground mb-3 line-clamp-1">{item.description}</p>
+                      <p className="text-xs text-muted-foreground mb-1 line-clamp-1">{item.description}</p>
+                      
+                      {/* Display Customizations */}
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {item.selectedSize && <span className="text-[10px] bg-secondary px-1.5 py-0.5 rounded text-secondary-foreground">{item.selectedSize}</span>}
+                        {item.selectedTemperature && <span className="text-[10px] bg-secondary px-1.5 py-0.5 rounded text-secondary-foreground capitalize">{item.selectedTemperature}</span>}
+                        {item.selectedMilk && item.selectedMilk !== 'whole' && <span className="text-[10px] bg-secondary px-1.5 py-0.5 rounded text-secondary-foreground capitalize">{item.selectedMilk}</span>}
+                        {item.selectedSweetness && item.selectedSweetness !== '100%' && <span className="text-[10px] bg-secondary px-1.5 py-0.5 rounded text-secondary-foreground">{item.selectedSweetness} sweet</span>}
+                      </div>
                       
                       <div className="flex items-center justify-between">
                         <div className="flex items-center border rounded-md">
@@ -69,7 +79,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 rounded-none"
-                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            onClick={() => updateQuantity(item.cartId, item.quantity - 1)}
                           >
                             <Minus size={14} />
                           </Button>
@@ -78,7 +88,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 rounded-none"
-                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            onClick={() => updateQuantity(item.cartId, item.quantity + 1)}
                           >
                             <Plus size={14} />
                           </Button>
@@ -87,7 +97,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                           variant="ghost" 
                           size="icon" 
                           className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
-                          onClick={() => removeFromCart(item.id)}
+                          onClick={() => removeFromCart(item.cartId)}
                         >
                           <Trash2 size={16} />
                         </Button>
