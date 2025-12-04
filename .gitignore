@@ -1,6 +1,48 @@
-node_modules
-dist
+# Dependencies
+/node_modules
+/pnpm-lock.yaml
+
+# Build artifacts
+/dist
+/build
+/out
+/.vite_cache
+/server/public
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env*.local
+
+# IDE and editor directories
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS-generated files
 .DS_Store
-server/public
+Thumbs.db
+
+# Replit-specific files
+.replit
+.config
+
+# Local development state
+.local
+
+# Temporary files from Vite HMR
 vite.config.ts.*
+
+# Misc
 *.tar.gz
